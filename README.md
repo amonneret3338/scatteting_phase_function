@@ -89,6 +89,7 @@ Les scripts dans `examples/` sont des points de départ autonomes :
 - `study_lambda.py` : plusieurs longueurs d'onde à rayon physique fixe.
 - `study_angle.py` : comparaison de grilles angulaires.
 - `study_models.py` : comparaison Mie / Henyey-Greenstein.
+- `study_legendre.py` : coefficients de Legendre de Mie et HG, erreur de troncature.
 
 Exécuter depuis la racine du projet :
 
@@ -109,3 +110,7 @@ Les tests unitaires couvrent notamment la normalisation de Henyey-Greenstein, le
 ## Convention numérique importante
 
 Les fonctions de modèle acceptent `mu` sous forme de tableau fini, réel, compris dans `[-1, 1]`. L'ordre des points est conservé dans le tableau de sortie. Les intégrations, elles, trient les points par `mu` avant d'intégrer. Une grille angulaire insuffisamment fine peut sous-estimer le pic avant de la fonction de phase : le script `study_angle.py` sert précisément à étudier cette convergence.
+
+## Projection de Legendre
+
+Convention : `p(mu) = sum_l chi_l P_l(mu)`, `chi_l = (2l+1)/2 * int p P_l dmu`, donc `chi_0 = 1`, `chi_1 = 3g`, et `chi_l = (2l+1) g^l` pour HG. Pour Mie, p est un polynôme exact de degré `2*nmax` : une quadrature de Gauss-Legendre à `2*nmax + 20` noeuds donne tous les `chi_l` sans erreur de quadrature (`phasefunc.legendre`). L'erreur L2 de troncature se calcule par Parseval, sans reconstruire p.

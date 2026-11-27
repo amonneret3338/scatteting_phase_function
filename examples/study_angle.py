@@ -9,8 +9,8 @@ from phasefunc.plotting import plot_phase_functions
 
 OPTICAL_FILE = "data/water_hale.txt"
 WAVELENGTH_UM = 0.55
-RADIUS_UM = 25
-N_ANGLES_LIST = [ 181, 1801, 18001]
+RADIUS_UM = 100.0
+N_ANGLES_LIST = [181, 721, 1801, 7201, 18001]
 
 def main():
     optics = load_optical_constants(OPTICAL_FILE)
