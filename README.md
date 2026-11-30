@@ -28,7 +28,7 @@ python -m pip install -e ".[dev]"
 
 ## Données optiques
 
-Le projet ne redistribue pas `water_hale.txt` : place ton fichier dans `data/water_hale.txt`.
+`data/water_hale.txt`.
 Format attendu : trois colonnes numériques, sans en-tête obligatoire :
 
 ```text
