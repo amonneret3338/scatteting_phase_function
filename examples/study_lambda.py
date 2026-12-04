@@ -6,9 +6,11 @@ from phasefunc import load_optical_constants, compute_mie_phase
 from phasefunc.metrics import phase_metrics
 from phasefunc.plotting import plot_phase_functions
 
-OPTICAL_FILE = "data/water_hale.txt"
-RADIUS_UM = 25.0
-WAVELENGTHS_UM = [0.4, 0.55, 0.8, 1.0, 2.0]
+#OPTICAL_FILE = "data/water_hale.txt"
+OPTICAL_FILE = "data/water_Max_Chapados.txt"
+RADIUS_UM = 25 
+#WAVELENGTHS_UM = [0.2, 2.0, 20.0, 200]
+WAVELENGTHS_UM = [5000, 7500, 10000]
 N_ANGLES = 18001
 
 def main():
